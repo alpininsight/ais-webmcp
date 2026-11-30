@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-11-30)
 
 - When `document.modelContext.waitForToolsUntil` is available,
   `registerFromManifest` reports its registration promise with that method
