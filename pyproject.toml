@@ -69,7 +69,7 @@ indent-style = "space"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.5,<5",
-    "pytest>=9.1.1",
-    "ruff==0.16.10",
+    "pre-commit>=4.7,<5",
+    "pytest>=9.2.0",
+    "ruff==0.17.6",
 ]
