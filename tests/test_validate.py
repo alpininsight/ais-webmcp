@@ -545,6 +545,10 @@ def test_invisible_or_control_characters_fail_names_and_descriptions() -> None:
     assert plain.ok, plain.issues
     combining = validate_data(_probe(description="cafe\u0301"))
     assert combining.ok, combining.issues
+    # U+1810 MONGOLIAN DIGIT ZERO follows the Mongolian free variation
+    # selectors (U+180B..U+180F) but is a visible digit, not ignorable.
+    mongolian_digit = validate_data(_probe(description="Seite \u1810"))
+    assert mongolian_digit.ok, mongolian_digit.issues
 
 
 @pytest.mark.unit

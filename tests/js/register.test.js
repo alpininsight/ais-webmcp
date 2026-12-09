@@ -268,6 +268,17 @@ describe("InsightUiWebmcp registerTool contract", () => {
       execute: async () => "ok",
     });
     assert.equal(accented.ok, true);
+
+    // U+1810 MONGOLIAN DIGIT ZERO follows the Mongolian free variation
+    // selectors (U+180B..U+180F) but is a visible digit, not ignorable.
+    const mongolianDigit = await api.registerTool({
+      inputSchema: { type: "object" },
+      id: "probe",
+      name: "Probe",
+      description: "Seite \u1810",
+      execute: async () => "ok",
+    });
+    assert.equal(mongolianDigit.ok, true);
   });
 
   it("rejects every Unicode format character in descriptions", async () => {
