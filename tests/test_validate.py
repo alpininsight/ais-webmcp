@@ -532,6 +532,8 @@ def test_invisible_or_control_characters_fail_names_and_descriptions() -> None:
         "name zero-width": {"name": "Probe\u200b"},
         "id control": {"id": "pro\u0007be"},
         "title bidi": {"title": "Probe\u202e"},
+        "description mongolian fvs four": {"description": "Hello\u180fworld"},
+        "name mongolian fvs one": {"name": "Probe\u180b"},
     }
     for label, overrides in hidden.items():
         result = validate_data(_probe(**overrides))

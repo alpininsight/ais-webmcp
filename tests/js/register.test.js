@@ -243,6 +243,8 @@ describe("InsightUiWebmcp registerTool contract", () => {
       { description: "Hello\u{E0001}world" },
       { title: "Probe\u200b" },
       { id: "pro\u0007be", name: "Probe" },
+      { description: "Hello\u180fworld" },
+      { name: "Probe\u180b" },
     ];
     for (const extra of cases) {
       const result = await api.registerTool({
