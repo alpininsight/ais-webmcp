@@ -243,6 +243,14 @@ describe("InsightUiWebmcp registerTool contract", () => {
       { description: "Hello\u{E0001}world" },
       { title: "Probe\u200b" },
       { id: "pro\u0007be", name: "Probe" },
+      // Reserved Default_Ignorable code points in the Tags block (U+E0000..U+E0FFF).
+      { description: "Hello\u{E0000}world" },
+      { description: "Hello\u{E0002}world" },
+      { description: "Hello\u{E001F}world" },
+      { description: "Hello\u{E0080}world" },
+      { description: "Hello\u{E00FF}world" },
+      { description: "Hello\u{E01F0}world" },
+      { description: "Hello\u{E0FFF}world" },
     ];
     for (const extra of cases) {
       const result = await api.registerTool({
@@ -266,6 +274,18 @@ describe("InsightUiWebmcp registerTool contract", () => {
       execute: async () => "ok",
     });
     assert.equal(accented.ok, true);
+
+    // Unassigned, but just outside the Tags block and not Default_Ignorable.
+    for (const description of ["Hello\u{DFFFF}world", "Hello\u{E1000}world"]) {
+      const outside = await api.registerTool({
+        inputSchema: { type: "object" },
+        id: "probe",
+        name: "Probe",
+        description,
+        execute: async () => "ok",
+      });
+      assert.equal(outside.ok, true, JSON.stringify(description));
+    }
   });
 
   it("rejects every Unicode format character in descriptions", async () => {

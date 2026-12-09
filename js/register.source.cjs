@@ -64,7 +64,7 @@
   // none of those. Property escapes cover the whole Cf set (U+0600, U+06DD,
   // and the rest an explicit BMP list missed).
   var INVISIBLE_OR_CONTROL_RE =
-    /[\p{Cc}\p{Cf}\p{Cs}\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180D\u2065\u3164\uFE00-\uFE0F\uFFA0\uFFF0-\uFFF8\u{E0100}-\u{E01EF}]/u;
+    /[\p{Cc}\p{Cf}\p{Cs}\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180D\u2065\u3164\uFE00-\uFE0F\uFFA0\uFFF0-\uFFF8\u{E0000}-\u{E0FFF}]/u;
 
   function hasInvisibleOrControl(value) {
     return typeof value === "string" && INVISIBLE_OR_CONTROL_RE.test(value);
