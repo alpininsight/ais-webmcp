@@ -50,7 +50,7 @@ _DEFAULT_IGNORABLE_EXTRA = (
     (0xFE00, 0xFE0F),
     (0xFFA0, 0xFFA0),
     (0xFFF0, 0xFFF8),
-    (0xE0100, 0xE01EF),
+    (0xE0000, 0xE0FFF),
 )
 
 SCHEMA_KEYS = ("inputSchema", "parameters", "input_schema")

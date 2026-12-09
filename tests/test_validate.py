@@ -534,6 +534,14 @@ def test_invisible_or_control_characters_fail_names_and_descriptions() -> None:
         "title bidi": {"title": "Probe\u202e"},
         "description mongolian fvs four": {"description": "Hello\u180fworld"},
         "name mongolian fvs one": {"name": "Probe\u180b"},
+        # Reserved Default_Ignorable code points in the Tags block (U+E0000..U+E0FFF).
+        "description reserved e0000": {"description": "Hello\U000e0000world"},
+        "description reserved e0002": {"description": "Hello\U000e0002world"},
+        "description reserved e001f": {"description": "Hello\U000e001fworld"},
+        "description reserved e0080": {"description": "Hello\U000e0080world"},
+        "description reserved e00ff": {"description": "Hello\U000e00ffworld"},
+        "description reserved e01f0": {"description": "Hello\U000e01f0world"},
+        "description reserved e0fff": {"description": "Hello\U000e0fffworld"},
     }
     for label, overrides in hidden.items():
         result = validate_data(_probe(**overrides))
@@ -549,6 +557,10 @@ def test_invisible_or_control_characters_fail_names_and_descriptions() -> None:
     # selectors (U+180B..U+180F) but is a visible digit, not ignorable.
     mongolian_digit = validate_data(_probe(description="Seite \u1810"))
     assert mongolian_digit.ok, mongolian_digit.issues
+    # Unassigned, but just outside the Tags block and not Default_Ignorable.
+    for outside in ("Hello\U000dffffworld", "Hello\U000e1000world"):
+        result = validate_data(_probe(description=outside))
+        assert result.ok, (repr(outside), result.issues)
 
 
 @pytest.mark.unit
