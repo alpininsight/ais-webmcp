@@ -1,5 +1,10 @@
 # AIS WebMCP — manage WebMCP for any website
 
+[![PyPI](https://img.shields.io/pypi/v/ais-webmcp.svg)](https://pypi.org/project/ais-webmcp/)
+[![npm](https://img.shields.io/npm/v/@alpininsightsolutions/webmcp.svg)](https://www.npmjs.com/package/@alpininsightsolutions/webmcp)
+[![crates.io](https://img.shields.io/crates/v/ais-webmcp.svg)](https://crates.io/crates/ais-webmcp)
+[![License: Apache-2.0](https://img.shields.io/pypi/l/ais-webmcp.svg)](LICENSE)
+
 Make your website's capabilities clear to AI agents. `ais-webmcp` is the
 framework-independent PyPI command for creating, validating and maintaining
 WebMCP descriptions in the context of your website.
