@@ -28,6 +28,13 @@ Documentation: <https://insight-ui-webmcp.alpininsight.ai/>
   since version `0.2.0` (13.11.2026), under the `latest` tag and with
   provenance. npm releases start at `0.2.0`; from `0.2.1` on, PyPI and npm
   releases share the same version number.
+- A Rust port of the language-neutral core is published on crates.io as
+  [`ais-webmcp`](https://crates.io/crates/ais-webmcp). It lives in the separate
+  repository
+  [`alpininsight/ais-webmcp-rs`](https://github.com/alpininsight/ais-webmcp-rs)
+  and is versioned independently, starting at `0.0.1`. The crate provides the
+  library `ais_webmcp` and the command line tool `ais-webmcp` for manifest
+  validation and `list`. It does not include the browser runtime.
 
 ## Background
 
@@ -43,17 +50,20 @@ how to contribute in the [documentation](https://insight-ui-webmcp.alpininsight.
 
 ## Packages at a glance
 
-Three distributions serve different needs. The core Python package and npm
+Four distributions serve different needs. The core Python package and npm
 runtime releases use the same browser runtime, `register.js`; the Django
-adapter uses the installed core instead of shipping another copy.
+adapter uses the installed core instead of shipping another copy. The Rust
+crate ports the language-neutral manifest core without the browser runtime.
 
 ```mermaid
 flowchart LR
   Core["ais-webmcp (PyPI)<br/>manifest, CLI, register.js"]
   Django["insight-ui-webmcp (PyPI)<br/>Django adapter"]
   NPM["@alpininsightsolutions/webmcp (npm)<br/>browser runtime and types"]
+  Rust["ais-webmcp (crates.io)<br/>Rust library and CLI"]
   Core --> Django
   Core --> NPM
+  Core -.->|port| Rust
   Django --> S1["Django sites"]
   NPM --> S2["other websites"]
 ```
@@ -64,6 +74,12 @@ flowchart LR
 - `@alpininsightsolutions/webmcp` on npm provides `register.js` and
   TypeScript declarations for websites without the Python or Django
   integration.
+- `ais-webmcp` on crates.io (`cargo install ais-webmcp`) is the Rust port of
+  the language-neutral core: manifest validation and `list` against the same
+  JSON Schema and semantic rules. It has no browser runtime or `register.js`
+  and no `init`, `doctor`, `diff` or `export` commands. It is developed in the
+  separate repository
+  [`alpininsight/ais-webmcp-rs`](https://github.com/alpininsight/ais-webmcp-rs).
 
 The unscoped npm package `webmcp` is unrelated.
 
