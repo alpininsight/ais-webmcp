@@ -11,6 +11,8 @@ The packages share the manifest schema. From version 0.2.1 they also share the s
 
 The Django adapter `insight-ui-webmcp` is a separate PyPI package and repository. It depends on `ais-webmcp` and is not this repo.
 
+The Rust crate `ais-webmcp` on crates.io is also separate: it is developed in `alpininsight/ais-webmcp-rs` and is not this repo. It is a Rust library (`ais_webmcp`) and CLI (`ais-webmcp`) for `validate` and `list` against the same manifest schema and semantic rules, with no browser runtime. It is versioned independently, starting at 0.0.1.
+
 Documentation: <https://insight-ui-webmcp.alpininsight.ai/>
 Company website: <https://alpininsight.com>
 License: Apache-2.0. WebMCP is a draft of the W3C Web Machine Learning Community Group, not a W3C Standard.
@@ -50,3 +52,5 @@ License: Apache-2.0. WebMCP is a draft of the W3C Web Machine Learning Community
 - [CONTRIBUTING](https://github.com/alpininsight/ais-webmcp/blob/develop/CONTRIBUTING.md): development setup and pull request rules
 - [LICENSE](https://github.com/alpininsight/ais-webmcp/blob/develop/LICENSE): Apache-2.0
 - [insight-ui-webmcp](https://github.com/alpininsight/insight-ui-webmcp): separate Django adapter that depends on `ais-webmcp`
+- [ais-webmcp-rs](https://github.com/alpininsight/ais-webmcp-rs): separate repository of the Rust port of the language-neutral core
+- [ais-webmcp on crates.io](https://crates.io/crates/ais-webmcp): Rust library `ais_webmcp` and CLI `ais-webmcp` for `validate` and `list`; no browser runtime. Not the Python CLI; install with `cargo install ais-webmcp`
